@@ -1,7 +1,8 @@
 import NavBar from './assets/navBar.jsx'
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import User from "./pages/User.jsx"
+import CheckIn from "./pages/CheckIn.jsx"
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<User />} />
+          <Route path="/checkin/:spotId" element={<CheckIn />} />
         </Routes>
       </Router>
   )
