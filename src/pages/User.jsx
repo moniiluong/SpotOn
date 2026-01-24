@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import './User.css'
 
 function User() {
@@ -22,3 +23,8 @@ function User() {
 }
 
 export default User
+=======
+export default function User() {
+  return <div>User</div>
+}
+>>>>>>> origin/feature/crowd-tracking-qr

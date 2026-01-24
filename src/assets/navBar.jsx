@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import './navBar.css'
 import { Link } from "react-router-dom";
@@ -32,3 +33,12 @@ export default function NavBar() {
     </div>
   );
 }
+=======
+export default function NavBar() {
+  return (
+    <nav style={{ padding: '1rem', backgroundColor: '#333', color: 'white' }}>
+      <h2 style={{ margin: 0 }}>SpotOn</h2>
+    </nav>
+  )
+}
+>>>>>>> origin/feature/crowd-tracking-qr
