@@ -25,7 +25,7 @@ export default function CheckIn() {
       <div style={{ padding: '2rem', textAlign: 'center', color: 'white', backgroundColor: '#1a1a1a', minHeight: 'calc(100vh - 60px)' }}>
         <h2>Spot not found</h2>
         <p style={{ color: '#999' }}>This QR code doesn't match any study spot.</p>
-        <Link to="/" style={{ color: '#4a9eff', textDecoration: 'none' }}>Back to map</Link>
+        <Link to="/user" style={{ color: '#4a9eff', textDecoration: 'none' }}>Back to map</Link>
       </div>
     )
   }
