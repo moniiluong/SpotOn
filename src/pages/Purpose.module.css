@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+.section {
+  padding: 4rem 2.5rem 5rem;
+  background: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.section::before {
+  content: '';
+  display: block;
+  height: 2.5rem;
+}
+
+.inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.title {
+  color: #ff5b5b;
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  font-weight: 800;
+  margin-bottom: 2rem;
+}
+
+.whyBlock {
+  margin-top: 3.5rem;
+  text-align: center;
+}
+
+.whyBlock h3 {
+  color: #ff5b5b;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 1.8rem;
+}
+
+.whyBlock img {
+  width: min(520px, 80vw);
+  height: auto;
+}
+
+.typed {
+  font-size: 1.35rem;
+  line-height: 1.7;
+  margin: 1.5rem 0;
+  color: #111111;
+  min-height: 2.4rem;
+  letter-spacing: 0.01em;
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 1.4rem;
+  margin-left: 4px;
+  background: #111111;
+  animation: blink 0.9s steps(2, end) infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .section p {
+    font-size: 1.1rem;
+  }
+}
