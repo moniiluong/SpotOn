@@ -68,14 +68,18 @@ export default function ChatWidget({ backendUrl }) {
 
   return (
     <>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=robot_2" />
       {visible && (
         <div className="floating-chat-container">
           <ChatBox backendUrl={backendUrl} />
           <button
             className="toggle-btn"
             onClick={() => setVisible(!visible)}
+            style={{boxShadow:'0 0 10px rgba(0, 0, 0, 0.5)'}}
           >
-            Hide Chat
+            <span class="material-symbols-outlined">
+            robot_2
+            </span>
           </button>
         </div>
       )}
@@ -84,8 +88,11 @@ export default function ChatWidget({ backendUrl }) {
         <button
           className="toggle-btn show-btn"
           onClick={() => setVisible(true)}
+          style={{boxShadow:'0 0 10px rgba(0, 0, 0, 0.5)'}}
         >
-          Show Chat
+            <span class="material-symbols-outlined" >
+            robot_2
+            </span>
         </button>
       )}
     </>
