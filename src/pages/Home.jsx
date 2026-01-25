@@ -1,27 +1,47 @@
-import './Home.css'
-import ChatWidget from '../assets/chatBox'
-import NavBar from '../assets/navBar'
+import { Link } from 'react-router-dom'
+import styles from './Home.module.css'
+import Purpose from './Purpose.jsx'
+import About from './About.jsx'
+import { useState } from 'react'
 
+export default function Home() {
+  const [purposeDone, setPurposeDone] = useState(false)
 
-function Home() {
-    return(
-        <div>
-            <NavBar />
-            <div className="header">    
-                <div className=''>
-                    <h1>Welcome To SpotOn</h1>
-                </div>
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: 'calc(100vh - 70px)' }}>
+      <section className={styles.hero} id="home">
+        <div className={styles.overlay}>
+          <img
+            className={styles.logo}
+            src="/picture/spoton logo (1).png"
+            alt="SpotOn"
+          />
+          <Link className={styles.cta} to="/login">
+            Search Now
+          </Link>
+          <div className={styles.marquee} aria-label="Team members">
+            <div className={styles.marqueeTrack}>
+              <span>Harvey Nghiem</span>
+              <span>Monica Luong</span>
+              <span>Mai Tran</span>
+              <span aria-hidden="true">Harvey Nghiem</span>
+              <span aria-hidden="true">Monica Luong</span>
+              <span aria-hidden="true">Mai Tran</span>
+              <span aria-hidden="true">Harvey Nghiem</span>
+              <span aria-hidden="true">Monica Luong</span>
+              <span aria-hidden="true">Mai Tran</span>
+              <span aria-hidden="true">Harvey Nghiem</span>
+              <span aria-hidden="true">Monica Luong</span>
+              <span aria-hidden="true">Mai Tran</span>
+              <span aria-hidden="true">Harvey Nghiem</span>
+              <span aria-hidden="true">Monica Luong</span>
+              <span aria-hidden="true">Mai Tran</span>
             </div>
-            <div className='mainBody'>
-                <div className="introduction">
-                    <h1>Our mission</h1>
-                    <p>To provide the best studying location around you</p>
-                </div>
-                <h1 className='teamHeading'>Our Target</h1>
-                <h1 className='teamHeading'>Our Team</h1>
-            </div>
+          </div>
         </div>
-    )
+      </section>
+      <Purpose onComplete={() => setPurposeDone(true)} />
+      {purposeDone && <About />}
+    </div>
+  )
 }
-
-export default Home

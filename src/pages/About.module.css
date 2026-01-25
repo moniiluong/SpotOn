@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+.section {
+  padding: 4.5rem 2.5rem 6rem;
+  background: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.media {
+  position: relative;
+  min-height: 420px;
+}
+
+.photoLarge,
+.photoSmall,
+.photoWide {
+  border-radius: 16px;
+  border: 1px solid #e0e6ec;
+  object-fit: cover;
+  display: block;
+}
+
+.photoLarge {
+  position: absolute;
+  width: 58%;
+  height: 55%;
+  top: 0;
+  left: 0;
+}
+
+.photoSmall {
+  position: absolute;
+  width: 48%;
+  height: 45%;
+  top: 18%;
+  right: 0;
+}
+
+.photoWide {
+  position: absolute;
+  width: 72%;
+  height: 38%;
+  bottom: 8%;
+  left: 4%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  color: #1e1e1e;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #ff5b5b;
+  font-weight: 600;
+}
+
+.arrow {
+  height: 2px;
+  width: 90px;
+  background: #ff5b5b;
+  position: relative;
+}
+
+.arrow::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #ff5b5b;
+  border-top: 2px solid #ff5b5b;
+  transform: rotate(45deg);
+}
+
+.content h2 {
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  margin: 0;
+}
+
+.content strong {
+  font-weight: 800;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.pills span {
+  background: #ff5b5b;
+  color: #ffffff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.content p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin: 0;
+  color: #2a2a2a;
+}
+
+.story {
+  margin-top: 4rem;
+  background: #ff5b5b;
+  border-radius: 18px;
+  padding: 3.5rem 3.2rem;
+  color: #ffffff;
+}
+
+.storyInner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.eyebrowLight {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #ffe5e5;
+  font-weight: 500;
+  margin-bottom: 1.8rem;
+}
+
+.arrowLight {
+  height: 2px;
+  width: 90px;
+  background: #ffffff;
+  position: relative;
+}
+
+.arrowLight::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #ffffff;
+  border-top: 2px solid #ffffff;
+  transform: rotate(45deg);
+}
+
+.story p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin: 0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.brand {
+  color: #00c4ff;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .media {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 3.5rem 1.5rem 4.5rem;
+  }
+
+  .story {
+    padding: 2.5rem 1.8rem;
+  }
+}
