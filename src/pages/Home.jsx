@@ -9,7 +9,7 @@ export default function Home() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: 'calc(100vh - 70px)' }}>
-      <section className={styles.hero}>
+      <section className={styles.hero} id="home">
         <div className={styles.overlay}>
           <img
             className={styles.logo}
@@ -19,6 +19,25 @@ export default function Home() {
           <Link className={styles.cta} to="/login">
             Search Now
           </Link>
+          <div className={styles.marquee} aria-label="Team members">
+            <div className={styles.marqueeTrack}>
+              <span>Harvey Nghiem</span>
+              <span>Monica Luong</span>
+              <span>Mai Tran</span>
+              <span aria-hidden="true">Harvey Nghiem</span>
+              <span aria-hidden="true">Monica Luong</span>
+              <span aria-hidden="true">Mai Tran</span>
+              <span aria-hidden="true">Harvey Nghiem</span>
+              <span aria-hidden="true">Monica Luong</span>
+              <span aria-hidden="true">Mai Tran</span>
+              <span aria-hidden="true">Harvey Nghiem</span>
+              <span aria-hidden="true">Monica Luong</span>
+              <span aria-hidden="true">Mai Tran</span>
+              <span aria-hidden="true">Harvey Nghiem</span>
+              <span aria-hidden="true">Monica Luong</span>
+              <span aria-hidden="true">Mai Tran</span>
+            </div>
+          </div>
         </div>
       </section>
       <Purpose onComplete={() => setPurposeDone(true)} />

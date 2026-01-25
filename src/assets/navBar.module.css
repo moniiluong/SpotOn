@@ -9,6 +9,9 @@
   color: #3a3a3a;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   font-family: 'Montserrat', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .brand img {
@@ -35,7 +38,7 @@
   text-decoration: none;
 }
 
-.link:first-child {
+.active {
   background: #ff5b5b;
   color: #ffffff;
 }

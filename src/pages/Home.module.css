@@ -63,10 +63,49 @@
   background: rgba(255, 255, 255, 0.25);
 }
 
+.marquee {
+  width: calc(100% - 5rem);
+  overflow: hidden;
+  padding-top: 0.5rem;
+  position: absolute;
+  left: 2.5rem;
+  bottom: 2rem;
+  text-align: left;
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 1.5rem;
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+}
+
+.marqueeTrack span {
+  opacity: 0.95;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 @media (max-width: 700px) {
   .hero {
     margin: 1rem 1.2rem 1.5rem;
     min-height: 320px;
+  }
+
+  .marquee {
+    left: 1.2rem;
+    right: 1.2rem;
+    width: auto;
+    bottom: 1.2rem;
   }
 
   .tagline {
