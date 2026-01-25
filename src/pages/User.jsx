@@ -36,7 +36,7 @@ const MARKER_COLORS = {
 }
 
 
-function NavBar({ setSelected, setCheckInOpen, setLastCheckIn }) {
+function NavBar({ setSelected, setCheckInOpen, setLastCheckIn, showAvailableOnly, onToggleAvailable }) {
   const [query, setQuery] = useState("")
   const [results, setResults] = useState([])
   const [showDropdown, setShowDropdown] = useState(false)
@@ -113,10 +113,14 @@ function NavBar({ setSelected, setCheckInOpen, setLastCheckIn }) {
             )}
           </div>
 
-          <div className="tag">
+          <button
+            className={`tag ${showAvailableOnly ? 'tag-active' : ''}`}
+            type="button"
+            onClick={onToggleAvailable}
+          >
             <span className="material-icons">check_circle</span>
             <span>Available</span>
-          </div>
+          </button>
 
           <div className="tag">
             <span className="material-icons">volume_off</span>
@@ -190,6 +194,7 @@ export default function User() {
   const [selected, setSelected] = useState(null)
   const [checkInOpen, setCheckInOpen] = useState(false)
   const [lastCheckIn, setLastCheckIn] = useState(null)
+  const [showAvailableOnly, setShowAvailableOnly] = useState(false)
   const [, setTick] = useState(0)
 
   const forceUpdate = useCallback(() => setTick((t) => t + 1), [])
@@ -212,6 +217,10 @@ export default function User() {
     return `${window.location.origin}/#/checkin/${spot.id}`
   }
 
+  const filteredSpots = showAvailableOnly
+    ? studySpots.filter((spot) => getCrowdLevel(spot.name) === 'available')
+    : studySpots
+
   return (
     <div>
  
@@ -219,16 +228,26 @@ export default function User() {
         setSelected={setSelected}
         setCheckInOpen={setCheckInOpen}
         setLastCheckIn={setLastCheckIn}
+        showAvailableOnly={showAvailableOnly}
+        onToggleAvailable={() => {
+          setShowAvailableOnly((prev) => {
+            const next = !prev
+            if (next && selected && getCrowdLevel(selected.name) !== 'available') {
+              setSelected(null)
+            }
+            return next
+          })
+        }}
       />
 
-    <div style={{ display: 'flex', height: 'calc(100vh)'}}>
+    <div style={{ display: 'flex', height: 'calc(100vh)' }}>
       <ChatWidget backendUrl="http://localhost:8000/chat" />
-      <div style={{ width: '400px', overflowY: 'auto', padding: '1rem', backgroundColor: '#ffffff', color: 'white' , borderRightColor:'#0bd3b2',borderRightWidth:'3px',borderStyle:'solid'}}>
-        <h3 style={{ marginBottom: '1rem', marginTop: "70px", color:'black'}}>Study Spots</h3>
+      <div style={{ width: '400px', overflowY: 'auto', padding: '1rem', backgroundColor: '#ffffff', color: '#0f172a', borderRightColor: '#0bd3b2', borderRightWidth: '2px', borderStyle: 'solid' }}>
+        <h3 style={{ marginBottom: '1rem', marginTop: "70px", color: '#0f172a' }}>Study Spots</h3>
         {selected ? (
-          <div style={{ padding: '0.75rem', backgroundColor: '#8f8f8f', borderRadius: '8px', borderColor:'#0bd3b2', borderStyle:'solid', borderWidth:'3px'}}>
-            <strong style={{ fontSize: '1.05rem' }}>{selected.name}</strong>
-            <p style={{ margin: '0.5rem 0', fontSize: '0.85rem', color: '#000000' }}>{selected.description}</p>
+          <div style={{ padding: '0.9rem', backgroundColor: '#f5f9fb', borderRadius: '12px', borderColor: '#0bd3b2', borderStyle: 'solid', borderWidth: '1px', boxShadow: '0 8px 20px rgba(15, 23, 42, 0.08)' }}>
+            <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>{selected.name}</strong>
+            <p style={{ margin: '0.5rem 0', fontSize: '0.9rem', color: '#334155' }}>{selected.description}</p>
 
             {/* Crowd Level */}
             {(() => {
@@ -248,7 +267,7 @@ export default function User() {
                     }}>
                       {level ? CROWD_LABELS[level] : 'No Data'}
                     </span>
-                    <span style={{ fontSize: '0.7rem', color: '#000000' }}>
+                    <span style={{ fontSize: '0.7rem', color: '#475569' }}>
                       {recentCount} check-in{recentCount !== 1 ? 's' : ''} (last hr)
                     </span>
                   </div>
@@ -257,15 +276,15 @@ export default function User() {
             })()}
 
             {/* Tags */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '0.75rem' }}>
               {selected.tags.map((tag) => (
                 <span key={tag} style={{
-                  padding: '2px 8px',
+                  padding: '3px 10px',
                   borderRadius: '10px',
                   fontSize: '0.7rem',
-                  backgroundColor: '#3a3a3a',
-                  color: '#ddd',
-                  border: '1px solid #555',
+                  backgroundColor: '#0bd3b2',
+                  color: '#ffffff',
+                  border: '1px solid #0aa999',
                 }}>
                   {TAG_LABELS[tag] || tag}
                 </span>
@@ -281,7 +300,7 @@ export default function User() {
                 padding: '8px',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: '#4a9eff',
+                backgroundColor: '#0bd3b2',
                 color: 'white',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -326,14 +345,14 @@ export default function User() {
 
             {/* Check-In Confirmation */}
             {lastCheckIn && (
-              <p style={{ fontSize: '0.8rem', color: '#4caf50', margin: '0.5rem 0 0' }}>
+              <p style={{ fontSize: '0.8rem', color: '#0aa999', margin: '0.5rem 0 0' }}>
                 Checked in as {lastCheckIn}!
               </p>
             )}
 
             {/* QR Code */}
             <div style={{ marginTop: '1rem', textAlign: 'center' }}>
-              <p style={{ fontSize: '0.75rem', color: '#999', margin: '0 0 0.5rem' }}>
+              <p style={{ fontSize: '0.75rem', color: '#64748b', margin: '0 0 0.5rem' }}>
                 Scan to check in
               </p>
               <div style={{ backgroundColor: 'white', padding: '8px', borderRadius: '8px', display: 'inline-block' }}>
@@ -341,27 +360,27 @@ export default function User() {
               </div>
             </div>
 
-            <hr style={{marginTop:'20px', marginBottom: '20px', borderColor:'black'}}/>
+            <hr style={{marginTop:'20px', marginBottom: '20px', borderColor:'#0bd3b2'}}/>
 
             <div>
-            <p style={{color:'black'}}>Popular time</p>
+            <p style={{ color: '#0f172a', fontFamily: '"Montserrat", sans-serif', fontWeight: 600 }}>Popular time</p>
             <PopularTimesChart data={data} />
 
             </div>
 
-            <hr style={{marginTop:'20px', marginBottom: '20px', borderColor:'black'}}/>
+            <hr style={{marginTop:'20px', marginBottom: '20px', borderColor:'#0bd3b2'}}/>
 
-            <div style={{color:'black'}}>
+            <div style={{ color: '#0f172a', fontFamily: '"Montserrat", sans-serif', fontWeight: 600 }}>
               <p> Available Room</p>
 
               <div style={{marginTop: '20px'}}>
-                <div style={{display: 'flex',borderStyle:'solid' , borderWidth:'0.1px', borderColor:'white', borderRadius:'10px'}}>
+                <div style={{display: 'flex',borderStyle:'solid' , borderWidth:'0.1px', borderColor:'black', borderRadius:'10px'}}>
                   <p style={{padding: '15px 15px',borderStyle:'solid' , borderWidth:'0.1px', borderColor:'white', borderRadius:'10px'}}>1F</p>
                   <div style={{margin:'0px 0px', padding:'15px 15px'}}>
                     <p>24 Available seat</p>
                   </div>
                 </div>
-                <div style={{display: 'flex',borderStyle:'solid' , borderWidth:'0.1px', borderColor:'white', borderRadius:'10px', marginTop: '10px'}}>
+                <div style={{display: 'flex',borderStyle:'solid' , borderWidth:'0.1px', borderColor:'black', borderRadius:'10px', marginTop: '10px'}}>
                   <p style={{padding:'15px 15px',borderStyle:'solid' , borderWidth:'0.1px', borderColor:'white', borderRadius:'10px'}}>2F</p>
                   <div style={{margin:'0px 0px', padding:'15px 15px'}}>
                     <p>15 Available seat</p>
@@ -387,7 +406,7 @@ export default function User() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-        {studySpots.map((spot) => (
+        {filteredSpots.map((spot) => (
           <Marker
           key={spot.id}
           position={spot.position}

@@ -5,6 +5,8 @@
   height: 64px;
   width: 100%;
   background: transparent;
+  font-family: "Montserrat", sans-serif;
+  color: transparent;
 
   display: flex;
   align-items: center;
@@ -63,6 +65,7 @@
   border-radius: 999px;
   background: #f0f0f0;
   cursor: pointer;
+  border: none;
 
   font-size: 14px;
   color: #333;
@@ -72,6 +75,11 @@
   border-style: solid;
   border-width: 3px;
   border-color: #0bd3b2;
+}
+
+.tag-active {
+  background: #0bd3b2;
+  color: #ffffff;
 }
 
 .tag:hover {
@@ -91,7 +99,7 @@
   height: 48px;
 
   border-radius: 50%;
-  background: #abe5db;
+  background: #0bd3b2;
 
   display: flex;
   align-items: center;
@@ -127,6 +135,7 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   overflow: hidden;
   z-index: 1000;
+  color: #0f172a;
 }
 
 .search-item {
@@ -134,6 +143,7 @@
   cursor: pointer;
   font-family: "Montserrat", sans-serif;
   font-weight: 600;
+  color: #0f172a;
 }
 
 .search-item:hover {
