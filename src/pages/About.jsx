@@ -27,19 +27,20 @@ export default function About() {
             <span className={styles.arrow} aria-hidden="true" />
           </div>
           <h2>
-            <strong>We Recommend</strong>
+            <strong>We Help Students</strong>
             <br />
-            The Best Study Spots
+            Find Space Faster
           </h2>
           <div className={styles.pills}>
-            <span>Based on preference</span>
-            <span>Based on availability</span>
+            <span>Save time between classes</span>
+            <span>See what is open right now</span>
           </div>
           <p>
-            SpotOn was built with <strong>one simple goal:</strong> to make campus life work
-            better for students. We believe that finding a place to focus shouldn’t take
-            time away from learning. Our project is about reducing friction in everyday
-            student routines and helping people spend their energy where it matters most.
+            SpotOn was built with <strong>one simple goal:</strong> help students spend less
+            time walking around campus looking for a seat and more time actually studying.
+            Instead of guessing which library floor, lounge, or study room might be open,
+            students can check live crowd reports and head straight to a spot that fits
+            their needs.
           </p>
         </div>
       </div>
@@ -57,6 +58,26 @@ export default function About() {
             build <span className={styles.brand}>SpotOn</span> to help other students avoid
             that frustration and feel more at home on campus.
           </p>
+        </div>
+      </div>
+      <div className={styles.privacy}>
+        <div className={styles.privacyInner}>
+          <div className={styles.eyebrow}>
+            <span>Privacy</span>
+            <span className={styles.arrow} aria-hidden="true" />
+          </div>
+          <h3>Students should not have to trade privacy for convenience.</h3>
+          <p>
+            SpotOn is designed around voluntary study-spot check-ins, not continuous
+            location tracking. The goal is to share whether a space feels open or crowded,
+            without collecting a student’s movement history across campus.
+          </p>
+          <ul className={styles.privacyList}>
+            <li>No continuous GPS or background location tracking.</li>
+            <li>Check-ins are voluntary and tied to a study spot, not a travel history.</li>
+            <li>Crowd reports are short-lived and only used to show current availability.</li>
+            <li>The product promise is simple: useful campus info with minimal personal data.</li>
+          </ul>
         </div>
       </div>
     </section>

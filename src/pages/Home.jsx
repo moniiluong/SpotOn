@@ -16,9 +16,14 @@ export default function Home() {
             src="/picture/spoton logo (1).png"
             alt="SpotOn"
           />
-          <Link className={styles.cta} to="/login">
-            Search Now
-          </Link>
+          <p className={styles.valueProp}>
+            Find an open study spot faster with quick, anonymous check-ins from students on campus.
+          </p>
+          <div className={styles.actions}>
+            <Link className={styles.cta} to="/login">
+              Search Now
+            </Link>
+          </div>
           <div className={styles.marquee} aria-label="Team members">
             <div className={styles.marqueeTrack}>
               <span>Harvey Nghiem</span>

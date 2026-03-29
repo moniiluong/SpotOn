@@ -1,6 +1,22 @@
 # SpotOn
 
-A campus study spot finder for Case Western Reserve University (CWRU) students. SpotOn helps students discover available study spaces across campus with real-time crowd tracking powered by community check-ins.
+A campus study spot finder for Case Western Reserve University (CWRU) students. SpotOn helps students find open study spaces faster, using quick community check-ins to show which spots feel available, busy, or full right now.
+
+## Value Proposition
+
+Students should not have to waste 15 to 20 minutes walking between libraries, lounges, and study rooms just to find a place to sit. SpotOn reduces that friction by showing where to go before the walk happens.
+
+In one sentence: SpotOn helps students find an open study spot faster, so they can spend less time searching and more time studying.
+
+## Privacy
+
+SpotOn should be useful without feeling invasive. The current product model is based on voluntary spot check-ins, not continuous student tracking.
+
+- No continuous GPS or background location tracking
+- No campus movement history tied to a student
+- Check-ins are tied to study spots, not personal travel routes
+- Crowd reports are short-lived and only meant to show current availability
+- The product is designed to use minimal personal data
 
 ## Features
 

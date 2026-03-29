@@ -1,6 +1,17 @@
 import { useState } from "react";
 import "./chatBox.css";
+import studySpots from "../data/studySpots";
+import { getCrowdLevel, getRecentCheckIns } from "../utils/crowdUtils";
 
+function getEnrichedSpotsData() {
+  return studySpots.map(spot => ({
+    name: spot.name,
+    description: spot.description,
+    tags: spot.tags,
+    crowdLevel: getCrowdLevel(spot.name) || "No data",
+    checkInCount: getRecentCheckIns(spot.name).length,
+  }));
+}
 
 function ChatBox({ backendUrl = "http://localhost:8000/chat" }) {
   const [messages, setMessages] = useState([]);
@@ -15,11 +26,13 @@ function ChatBox({ backendUrl = "http://localhost:8000/chat" }) {
     setInput("");
     setLoading(true);
 
+    const spotsData = getEnrichedSpotsData();
+
     try {
       const res = await fetch(backendUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
+        body: JSON.stringify({ message: input, spots_data: spotsData }),
       });
       const data = await res.json();
       setMessages(prev => [...prev, { role: "assistant", content: data.reply }]);

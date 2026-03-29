@@ -28,6 +28,24 @@
   height: auto;
 }
 
+.valueProp {
+  max-width: 760px;
+  margin: 0 0 1.6rem;
+  color: #ffffff;
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  line-height: 1.6;
+  font-weight: 600;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 .tagline {
   display: flex;
   align-items: center;
@@ -59,8 +77,21 @@
   font-family: 'Montserrat', sans-serif;
 }
 
-.cta:hover {
+.cta:hover,
+.secondaryCta:hover {
   background: rgba(255, 255, 255, 0.25);
+}
+
+.secondaryCta {
+  border: 2px solid #ff5b5b;
+  color: #ffffff;
+  background: #ff5b5b;
+  padding: 0.6rem 1.8rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .marquee {
@@ -99,6 +130,11 @@
   .hero {
     margin: 1rem 1.2rem 1.5rem;
     min-height: 320px;
+  }
+
+  .valueProp {
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
   }
 
   .marquee {
